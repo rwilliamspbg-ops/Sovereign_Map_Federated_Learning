@@ -1,5 +1,5 @@
 # Federated Learning
-flwr==1.44.0
+flwr==1.45.0
 flwr-datasets==0.6.1
 
 # Deep Learning
@@ -29,10 +29,10 @@ aiohttp==3.14.5
 
 # Google Gemini AI
 google-generativeai==0.8.6
-google-auth==2.63.0
+google-auth==2.63.1
 
 # Database & Caching
-redis==8.1.0
+redis==8.2.0
 
 # Monitoring & Metrics
 prometheus-client==0.26.0
