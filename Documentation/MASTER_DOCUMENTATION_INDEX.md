@@ -15,7 +15,7 @@ Current-branch canonical references:
 - [Windows Client EXE Build workflow](../.github/workflows/windows-client-exe.yml)
 - [macOS Client Smoke workflow](../.github/workflows/macos-client-smoke.yml)
 
-- Total indexed files: 273
+- Total indexed files: 275
 - Indexed on: 2026-12-04 00:00 UTC
 
 > Maintenance note: category counts are hand-maintained; the alphabetical list is a snapshot and can lag. Links are checked by the Docs Quality workflow, counts are not.
