@@ -50,8 +50,8 @@
 #### Execution Scripts
 - 🐍 **[tests/scripts/python/kubernetes-5000-node-test.py](../../tests/scripts/python/kubernetes-5000-node-test.py)** - Main test suite
 - 🐍 **[tests/scripts/python/k8s-5000-node-local-test.py](../../tests/scripts/python/k8s-5000-node-local-test.py)** - Local simulator
-- 📈 **[generate-k8s-5000-node-plots.py](../../generate-k8s-5000-node-plots.py)** - Visualization generator
-- ☸️ **[kubernetes-5000-node-manifests.yaml](../../kubernetes-5000-node-manifests.yaml)** - K8s deployment manifests
+- 📈 **[generate-k8s-5000-node-plots.py](../../scripts/generate-k8s-5000-node-plots.py)** - Visualization generator
+- ☸️ **[kubernetes-5000-node-manifests.yaml](../../deploy/k8s/kubernetes-5000-node-manifests.yaml)** - K8s deployment manifests
 
 ---
 
@@ -103,19 +103,19 @@
 
 ## 📈 Visualization & Analysis Scripts
 
-- 📈 **[analyze-demo-results.py](../../analyze-demo-results.py)** - Demo results analyzer
-- 📈 **[analyze-gpu-results.py](../../analyze-gpu-results.py)** - GPU results analyzer
+- 📈 **[analyze-demo-results.py](../../scripts/analyze-demo-results.py)** - Demo results analyzer
+- 📈 **[analyze-gpu-results.py](../../scripts/analyze-gpu-results.py)** - GPU results analyzer
 - 📈 **[tests/scripts/python/generate-byzantine-plots.py](../../tests/scripts/python/generate-byzantine-plots.py)** - Byzantine test plots
 - 📈 **[tests/scripts/python/generate-byzantine-test-suite-plots.py](../../tests/scripts/python/generate-byzantine-test-suite-plots.py)** - Suite visualization
-- 📈 **[generate-demo-report.py](../../generate-demo-report.py)** - Demo report generator
-- 📈 **[generate-k8s-5000-node-plots.py](../../generate-k8s-5000-node-plots.py)** - K8s plots generator
+- 📈 **[generate-demo-report.py](../../scripts/generate-demo-report.py)** - Demo report generator
+- 📈 **[generate-k8s-5000-node-plots.py](../../scripts/generate-k8s-5000-node-plots.py)** - K8s plots generator
 
 ---
 
 ## 🧪 Test Execution Scripts
 
 ### Quick Start
-- 🚀 **[genesis-launch.sh](../../genesis-launch.sh)** - One-command stack launch
+- 🚀 **[genesis-launch.sh](../../scripts/genesis-launch.sh)** - One-command stack launch
 
 ### Test Runners
 - 🧪 **[tests/scripts/bash/run-test.sh](../../tests/scripts/bash/run-test.sh)** - General test runner (Linux)
@@ -124,14 +124,14 @@
 - 🧪 **[tests/scripts/powershell/run-full-test.ps1](../../tests/scripts/powershell/run-full-test.ps1)** - Full test suite (PowerShell)
 
 ### Specialized Tests
-- 🐍 **[simulate-demo.py](../../simulate-demo.py)** - Demo simulator
+- 🐍 **[simulate-demo.py](../../scripts/simulate-demo.py)** - Demo simulator
 - 🐍 **[tests/scripts/python/gpu-test-suite.py](../../tests/scripts/python/gpu-test-suite.py)** - GPU test suite
 - 🐍 **[tests/scripts/python/byzantine-stress-test-suite.py](../../tests/scripts/python/byzantine-stress-test-suite.py)** - Byzantine stress tests
 - 🐍 **[tests/scripts/python/npu-gpu-cpu-benchmark.py](../../tests/scripts/python/npu-gpu-cpu-benchmark.py)** - Hardware acceleration benchmark
 
 ### Monitoring & Analysis
-- 📊 **[monitor-demo.py](../../monitor-demo.py)** - Real-time demo monitoring
-- 📊 **[monitor.bat](../../monitor.bat)** - Windows monitoring script
+- 📊 **[monitor-demo.py](../../scripts/monitor-demo.py)** - Real-time demo monitoring
+- 📊 **[monitor.bat](../../scripts/monitor.bat)** - Windows monitoring script
 
 ---
 

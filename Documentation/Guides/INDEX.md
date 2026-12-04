@@ -111,7 +111,7 @@ Duration:     2.8 seconds
 
 ### Level 3: Infrastructure & Execution (For operators)
 1. **[docker-compose.full.yml](../../docker-compose.full.yml)** - 1000-node orchestration
-2. **[kubernetes-5000-node-manifests.yaml](../../kubernetes-5000-node-manifests.yaml)** - K8s manifests
+2. **[kubernetes-5000-node-manifests.yaml](../../deploy/k8s/kubernetes-5000-node-manifests.yaml)** - K8s manifests
 3. **[tests/scripts/bash/run-1000-node-npu-test.sh](../../tests/scripts/bash/run-1000-node-npu-test.sh)** - NPU test runner
 4. **[tests/scripts/python/kubernetes-5000-node-test.py](../../tests/scripts/python/kubernetes-5000-node-test.py)** - K8s test suite
 

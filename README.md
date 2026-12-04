@@ -130,7 +130,7 @@ The project is open to contributors who want to work on practical scale and veri
 - Security policy: [SECURITY.md](SECURITY.md)
 - License: [LICENSE](LICENSE)
 - Roadmap: [Documentation/Project/ROADMAP.md](Documentation/Project/ROADMAP.md)
-- Research notes: [Documentation/RESEARCH_FINDINGS.md](Documentation/RESEARCH_FINDINGS.md)
+- Research notes: [Documentation/RESEARCH_FINDINGS.md](documentation/RESEARCH_FINDINGS.md)
 - Repo settings admin runbook: [Documentation/Project/REPO_SETTINGS_ADMIN_RUNBOOK.md](Documentation/Project/REPO_SETTINGS_ADMIN_RUNBOOK.md)
 
 Looking for help with:
