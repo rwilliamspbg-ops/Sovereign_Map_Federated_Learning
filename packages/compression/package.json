@@ -34,8 +34,9 @@
   },
   "devDependencies": {
     "@types/node": "^26.1.0",
-    "typescript": "^7.0.2",
-    "vitest": "^4.1.6"
+    "@vitest/coverage-v8": "^4.1.11",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11"
   },
   "engines": {
     "node": ">=18.0.0"
