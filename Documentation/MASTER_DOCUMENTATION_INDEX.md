@@ -195,14 +195,14 @@ Current-branch canonical references:
 - [CI_LINT_RECOVERY_PLAYBOOK.md](/Documentation/CI/CI_LINT_RECOVERY_PLAYBOOK.md)
 - [LINTER_FIXES_CONFIRMATION.md](/Documentation/CI/LINTER_FIXES_CONFIRMATION.md)
 
-### Research & Analysis (11)
+### Research & Analysis (13)
 
 - [CLEANUP_REPORT.md](/Documentation/Reports/CLEANUP_REPORT.md)
 - [COMPLETION_REPORT.md](/Documentation/Reports/COMPLETION_REPORT.md)
 - [CAPABILITIES_SCHEMA_V1.md](/Documentation/Project/CAPABILITIES_SCHEMA_V1.md)
 - [RELEASE_READINESS_2026-03-15.md](/Documentation/Project/RELEASE_READINESS_2026-03-15.md)
 - [ROADMAP.md](/Documentation/Project/ROADMAP.md)
-- [documentation/RESEARCH_FINDINGS.md](../documentation/RESEARCH_FINDINGS.md)
+- [Documentation/RESEARCH_FINDINGS.md](../documentation/RESEARCH_FINDINGS.md)
 - [results/analysis/BFT_10000NODE_200ROUND_BOUNDARY_REPORT.md](../results/analysis/BFT_10000NODE_200ROUND_BOUNDARY_REPORT.md)
 - [results/analysis/BFT_10000NODE_200ROUND_BOUNDARY_REPORT_20260227T124833Z.md](../results/analysis/BFT_10000NODE_200ROUND_BOUNDARY_REPORT_20260227T124833Z.md)
 - [results/analysis/BFT_20NODE_200ROUND_BOUNDARY_REPORT.md](../results/analysis/BFT_20NODE_200ROUND_BOUNDARY_REPORT.md)
@@ -213,6 +213,11 @@ Current-branch canonical references:
 
 - [grafana/provisioning/dashboards/v3/README.md](../grafana/provisioning/dashboards/v3/README.md) — v3 panel→metric index, provenance, validation checklist
 - [monitoring/prometheus/alerts/v3_dashboard_rules.yml](../monitoring/prometheus/alerts/v3_dashboard_rules.yml) — 5m recording rules used by the v3 SLO/security panels
+
+### Sync & Claim Hygiene (2)
+
+- [SYNC.md](../SYNC.md) — last synced Proto SHA, ported artifacts, verified gates, residual gaps
+- [ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md](ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md) — 49-row classification, headline rows, negative result, Map reconciliation
 ### SDKs, APIs & Components (2)
 
 - [documentation/Backend API.md](../documentation/Backend API.md)
@@ -556,7 +561,7 @@ Current-branch canonical references:
 - [documentation/FL_CONFIG.md](../documentation/FL_CONFIG.md)
 - [documentation/Federated Learning Coordinator.md](../documentation/Federated Learning Coordinator.md)
 - [documentation/QUICKSTART.md](../documentation/QUICKSTART.md)
-- [documentation/RESEARCH_FINDINGS.md](../documentation/RESEARCH_FINDINGS.md)
+- [Documentation/RESEARCH_FINDINGS.md](../documentation/RESEARCH_FINDINGS.md)
 - [documentation/architecture_diagrams.md](../documentation/architecture_diagrams.md)
 - [frontend/README.md](../frontend/README.md)
 - [go-mobile/sovereignmapclient/README.md](../go-mobile/sovereignmapclient/README.md)

@@ -70,6 +70,15 @@ This roadmap tracks execution priorities for the current `v1.2.0` platform basel
 - Memory-pressure adaptive control loop telemetry added with dedicated Prometheus alerts for critical pressure and sustained backpressure.
 - Deterministic workflow progress contracts added across training and chaos guard phases.
 
+## Claim Hygiene and Observability Sync (2026-12-04)
+
+- Source of truth pinned to Mohawk-Proto `96fec0e44db4dca156510a98d2af1ab1752b448f`.
+- Added `Documentation/ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md` (49 rows: 40 machine-checked core, 32 hypothesis-conditional, 7 empirical-only), the negative-result summary, and Map's before/after claim ledger.
+- Added `SYNC.md` and `Documentation/ClaimHygiene/README.md` with the transition log and Proto gates.
+- Replaced the README "formally verified … 10 million nodes" framing with the reconciled boundary; 10M is a Lean theorem parameter/design target.
+- Corrected `results/README.md`: the cited 100k/500k/10M artifacts are not in the repository; the verified inventory points at the 20-node, 10k-node, and 2026-03-17 scale reports.
+- Residual: no Lean rebuild in this sync; runtime/protocol ports (hierarchical aggregation wiring, nonce ledger, NoiseNormBound binding) remain follow-up work.
+
 ## Next Milestones
 
 ### Milestone 1: API and Security Confidence
