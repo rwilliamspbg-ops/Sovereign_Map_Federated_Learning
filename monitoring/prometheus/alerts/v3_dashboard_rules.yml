@@ -1,0 +1,29 @@
+groups:
+  - name: sovereignmap_v3_dashboards
+    interval: 1m
+    rules:
+      # 5m pre-aggregated values used by the v3 SLO/security dashboards.
+      # They are recording rules, not new sensors: each one derives from an
+      # existing exported histogram or counter.
+      - record: sovereign_ops_http_request_p95_ms_5m
+        expr: histogram_quantile(0.95, sum(rate(flask_http_request_duration_seconds_bucket[5m])) by (le)) * 1000
+
+      - record: sovereign_ops_control_actions_per_second_5m
+        expr: rate(sovereign_ops_control_actions_total[5m])
+
+      - record: sovereign_ops_tpm_lock_wait_p95_seconds_5m
+        expr: histogram_quantile(0.95, sum(rate(mohawk_tpm_lock_wait_seconds_bucket[5m])) by (le))
+
+      - record: sovereign_ops_tpm_cache_events_per_second_5m
+        expr: rate(mohawk_tpm_cache_events_total[5m])
+
+      # Nonce events are represented by two counters in the TPM exporter:
+      # replay rejections and cleanups. Their sum is the closest available
+      # "nonce events per second" without adding a new sensor.
+      - record: sovereign_ops_tpm_nonce_events_per_second_5m
+        expr: |
+          sum(
+            rate(mohawk_tpm_nonce_replay_rejections_total[5m])
+            +
+            rate(mohawk_tpm_nonce_cleanup_removed_total[5m])
+          )

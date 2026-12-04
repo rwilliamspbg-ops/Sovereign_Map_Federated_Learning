@@ -99,7 +99,7 @@ def main() -> int:
 
     unknown: dict[str, set[str]] = {}
 
-    for dash_file in sorted(DASH_DIR.glob("*.json")):
+    for dash_file in sorted(DASH_DIR.glob("*.json")) + sorted(DASH_DIR.glob("v3/*.json")):
         payload = json.loads(dash_file.read_text(encoding="utf-8"))
         missing: set[str] = set()
         for panel in payload.get("panels", []):
