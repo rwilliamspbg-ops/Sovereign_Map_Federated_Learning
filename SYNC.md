@@ -77,3 +77,11 @@ Not verified: a fresh Lean build (`lake build LeanFormalization`) was not re-run
 ## 7. Next sync
 
 Trigger a new sync when any of these changes: a Proto matrix row status changes, a new Lean file lands, a Map exporter starts/retires a metric, or a release claims a validation date. Update this file with the new Proto SHA, the Map commit, the gates run, and any new residual gap. Never edit this file to soften a claim — add a dated entry.
+
+## 8. Grafana v3 sync (2026-12-04, PR #271)
+
+- Seven dashboards, 148 panel objects (124 data panels, 24 section rows), **128/128 required metrics covered**.
+- `scripts/check_dashboard_queries.py` now scans `v3/` as well as the legacy root.
+- Allowlist gained `sovereignmap_model_registry_writes_total` (exported by the backend) and commented out `tokenomics_wallet_balance` and `tokenomics_contributions_total`, which are absent from every in-repo exporter and unused by any panel.
+- Five 5m aggregates are recording rules in `monitoring/prometheus/alerts/v3_dashboard_rules.yml`; the nonce-events rule is explicitly a documented sum of replay rejections and cleanup removals.
+- Not verified: no live Prometheus/Grafana, so panels were not rendered; `promtool` was not run locally (Docker daemon unavailable) and is left to CI's alert-rules job. Screenshots need regeneration after deploy.
