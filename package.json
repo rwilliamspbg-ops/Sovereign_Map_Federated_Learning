@@ -97,6 +97,7 @@
     "@changesets/changelog-git": "^1.0.0",
     "@changesets/cli": "^3.0.1",
     "@changesets/types": "^7.0.0",
+    "@vitest/coverage-v8": "^4.1.11",
     "cyclonedx-npm": "^1.0.0"
   }
 }

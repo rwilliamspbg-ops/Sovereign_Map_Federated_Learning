@@ -65,10 +65,10 @@
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
-    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/coverage-v8": "^4.1.11",
     "eslint": "^10.16.0",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "vitest": "^4.1.11"
   },
   "peerDependencies": {
     "@sovereignmap/consensus": "^0.1.2",
