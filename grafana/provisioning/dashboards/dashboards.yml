@@ -20,3 +20,13 @@ providers:
     updateIntervalSeconds: 10
     options:
       path: /etc/grafana/dashboards
+
+  - name: 'Sovereign Map v3 Dashboards'
+    orgId: 1
+    folder: 'Sovereign Map / v3'
+    type: file
+    disableDeletion: false
+    editable: true
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/v3

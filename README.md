@@ -363,6 +363,13 @@ Operator validation commands:
 - `make observability-smoke`
 - `python3 scripts/check_dashboard_queries.py`
 
+Grafana v3 (2026-12-04):
+
+- Seven role-based dashboards under `grafana/provisioning/dashboards/v3/`: mission control, FL convergence, BFT/aggregation, security/TPM/PQC/proofs/privacy, hardware acceleration, tokenomics, and SLO/latency.
+- Every panel query is checked against `scripts/known_metrics_allowlist.txt`; the validator now scans `v3/` as well as the legacy root.
+- 5m pre-aggregated SLO/TPM values are recording rules in `monitoring/prometheus/alerts/v3_dashboard_rules.yml`.
+- See [grafana/provisioning/dashboards/v3/README.md](grafana/provisioning/dashboards/v3/README.md) for the panel→metric index, provenance, and validation commands.
+
 ## Open Ecosystem Upgrade March 2026
 
 This upgrade package adds a local-first marketplace and governance workflow with production-facing observability guardrails.

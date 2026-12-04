@@ -15,7 +15,7 @@ Current-branch canonical references:
 - [Windows Client EXE Build workflow](../.github/workflows/windows-client-exe.yml)
 - [macOS Client Smoke workflow](../.github/workflows/macos-client-smoke.yml)
 
-- Total indexed files: 273
+- Total indexed files: 275
 - Indexed on: 2026-12-04 00:00 UTC
 
 > Maintenance note: category counts are hand-maintained; the alphabetical list is a snapshot and can lag. Links are checked by the Docs Quality workflow, counts are not.
@@ -209,11 +209,15 @@ Current-branch canonical references:
 - [results/analysis/BFT_20NODE_200ROUND_BOUNDARY_REPORT_20260227T124206Z.md](../results/analysis/BFT_20NODE_200ROUND_BOUNDARY_REPORT_20260227T124206Z.md)
 - [results/analysis/BFT_20NODE_200ROUND_BOUNDARY_REPORT_20260227T124338Z.md](../results/analysis/BFT_20NODE_200ROUND_BOUNDARY_REPORT_20260227T124338Z.md)
 
+### Observability (2)
+
+- [grafana/provisioning/dashboards/v3/README.md](../grafana/provisioning/dashboards/v3/README.md) — v3 panel→metric index, provenance, validation checklist
+- [monitoring/prometheus/alerts/v3_dashboard_rules.yml](../monitoring/prometheus/alerts/v3_dashboard_rules.yml) — 5m recording rules used by the v3 SLO/security panels
+
 ### Sync & Claim Hygiene (2)
 
 - [SYNC.md](../SYNC.md) — last synced Proto SHA, ported artifacts, verified gates, residual gaps
 - [ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md](ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md) — 49-row classification, headline rows, negative result, Map reconciliation
-
 ### SDKs, APIs & Components (2)
 
 - [documentation/Backend API.md](../documentation/Backend API.md)
