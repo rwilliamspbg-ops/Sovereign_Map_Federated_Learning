@@ -14,6 +14,7 @@ import json
 import logging
 import os
 import sys
+import time
 from typing import Dict, List, Tuple
 
 import flwr as fl
@@ -22,11 +23,23 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from opacus import PrivacyEngine
+from prometheus_client import Counter, Gauge, Histogram, start_http_server
 from torch.utils.data import DataLoader, Subset
 from torchvision import datasets, transforms
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+NODE_AGENT_ROUNDS_TOTAL = Counter("node_agent_rounds_total", "Completed local training rounds")
+NODE_AGENT_ROUND_DURATION = Histogram(
+    "node_agent_round_duration_seconds", "Local training round duration"
+)
+NODE_AGENT_LAST_LOSS = Gauge("node_agent_last_loss", "Last local training loss")
+NODE_AGENT_SAMPLES = Gauge("node_agent_samples", "Local training samples")
+NODE_AGENT_EPSILON = Gauge("node_agent_epsilon", "Latest DP epsilon (0 if unavailable)")
+NODE_AGENT_UPDATE_NORM = Gauge("node_agent_update_l2_norm", "Last update L2 norm")
+NODE_AGENT_ERRORS_TOTAL = Counter("node_agent_errors_total", "Local client errors")
+NODE_AGENT_UP = Gauge("node_agent_up", "1 when the client loop is running")
 
 
 def log_auto_tuner_profile(node_id: int, selected_device: object) -> None:
@@ -386,6 +399,7 @@ class SovereignClient(fl.client.NumPyClient):
         self, parameters: List[np.ndarray], config: Dict
     ) -> Tuple[List[np.ndarray], int, Dict]:
         """Train local model."""
+        fit_start = time.time()
         self.set_parameters(parameters)
         self.model.train()
 
@@ -451,6 +465,13 @@ class SovereignClient(fl.client.NumPyClient):
         }
         if epsilon is not None:
             metrics["epsilon"] = float(epsilon)
+            NODE_AGENT_EPSILON.set(float(epsilon))
+
+        NODE_AGENT_ROUNDS_TOTAL.inc()
+        NODE_AGENT_ROUND_DURATION.observe(time.time() - fit_start)
+        NODE_AGENT_LAST_LOSS.set(float(metrics["avg_loss"]))
+        NODE_AGENT_SAMPLES.set(float(num_samples))
+        NODE_AGENT_UPDATE_NORM.set(float(update_l2_norm))
 
         logger.info(
             f"Node {self.node_id}: Training complete | Loss={metrics['avg_loss']:.4f} | Samples={num_samples}"
@@ -492,6 +513,13 @@ def main():
     logger.info(f"Connecting to aggregator at {args.aggregator}")
     logger.info(f"Node ID: {args.node_id}")
     logger.info(f"Byzantine: {args.byzantine}")
+
+    try:
+        start_http_server(8080)
+        NODE_AGENT_UP.set(1)
+        logger.info("Metrics server on :8080/metrics")
+    except Exception as e:
+        logger.error(f"Could not start metrics server on 8080: {e}")
 
     client = SovereignClient(
         node_id=args.node_id, byzantine=args.byzantine, server_address=args.aggregator
