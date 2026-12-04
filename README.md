@@ -2,18 +2,22 @@
 
 # Sovereign Map Federated Learning
 
-> **Sovereign Mohawk Proto: A formally verified federated learning runtime that scales to 10 million nodes with Byzantine resilience and quantum-resistant security - while keeping data private on the edge.**
+> **Operator-facing federated-learning stack for the Sovereign Mohawk ecosystem: hierarchical aggregation, TPM-backed node attestation, hybrid post-quantum transport, and an observability surface built for honest claims.**
 
-Federated learning breaks down at massive scale when trust has to be assumed, communication becomes the bottleneck, and a single coordinator becomes a failure domain. Sovereign Mohawk Proto addresses that by using hierarchical aggregation, inline verification, TPM-backed sovereignty, and a post-quantum migration path so edge data stays private while the system remains auditable. The result is a control plane that can be inspected, verified, and scaled instead of just hoped for.
+Sovereign Map is the deployment and operations layer for federated learning: edge nodes submit updates, an aggregator applies Byzantine-robust selection, and the control plane records proofs, attestations, and telemetry. The research core (Sovereign Mohawk Proto) carries the Lean 4 development and the formal claim boundaries; Map carries the runtime wiring, HUD, tokenomics, Grafana, and deployment surfaces.
+
+**Claim boundary, stated up front:** the Lean development proves properties of *stated models* — 40 of the 49 traceability rows carry a machine-checked core, 32 of those rows also rest on a named hypothesis, and 7 rows are empirical-only. Nothing here is an end-to-end proof of the Go binary. The "10M nodes" figure is a Lean theorem parameter and design target, not a measured deployment. Deterministic hierarchical Multi-Krum composition, as previously stated, is **disproved** by a machine-checked counterexample; the corrected composition and the probabilistic bounds are separate, narrower results. See [Documentation/ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md](Documentation/ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md) and [SYNC.md](SYNC.md).
+
+Federated learning breaks down at massive scale when trust has to be assumed, communication becomes the bottleneck, and a single coordinator becomes a failure domain. The stack addresses that with hierarchical aggregation, inline proof verification where the runtime implements it, TPM-backed node attestation, and a post-quantum migration path, so edge data stays local while the control plane remains auditable. The result is a control plane that can be inspected and operated, not just hoped for.
 
 [![Build and Test](https://github.com/rwilliamspbg-ops/Sovereign_Map_Federated_Learning/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rwilliamspbg-ops/Sovereign_Map_Federated_Learning/actions/workflows/build.yml)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/rwilliamspbg-ops/Sovereign_Map_Federated_Learning?style=flat-square)](https://go.dev/)
 [![License](https://img.shields.io/github/license/rwilliamspbg-ops/Sovereign_Map_Federated_Learning?style=flat-square)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/rwilliamspbg-ops/Sovereign_Map_Federated_Learning?style=flat-square)](https://github.com/rwilliamspbg-ops/Sovereign_Map_Federated_Learning/stargazers)
 [![Forks](https://img.shields.io/github/forks/rwilliamspbg-ops/Sovereign_Map_Federated_Learning?style=flat-square)](https://github.com/rwilliamspbg-ops/Sovereign_Map_Federated_Learning/network/members)
-[![Last validated](https://img.shields.io/badge/Last%20validated-2026--04--15-2ea043)](Documentation/README.md)
-[![BFT Safety](https://img.shields.io/badge/BFT%20Safety-validated%202026--04--15-2ea043)](results/README.md)
-[![Proof Verify](https://img.shields.io/badge/Proof%20Verify-validated%202026--04--15-2ea043)](results/README.md)
+[![Last claim audit](https://img.shields.io/badge/Last%20claim%20audit-2026--12--04-2ea043)](Documentation/ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md)
+[![Lean 40/49 rows machine-checked](https://img.shields.io/badge/Lean%2040%2F49%20rows%20machine--checked-2ea043)](Documentation/ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md)
+[![BFT 200-node evidence](https://img.shields.io/badge/BFT-200--node%20evidence-2ea043)](results/README.md)
 [![PQC Transport KEX](https://img.shields.io/badge/PQC%20Transport-x25519--mlkem768--hybrid-6f42c1)](README.md#quantum-kex-rotation-drill-genesis-testnet)
 [![TPM Attestation Mode](https://img.shields.io/badge/TPM%20Identity-XMSS%20Enforced-6f42c1)](README.md#technical-brief)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/raBz79CJ)
@@ -21,6 +25,19 @@ Federated learning breaks down at massive scale when trust has to be assumed, co
 ## Why It Matters
 
 Traditional federated learning can look simple in a lab and fail badly in the field: trust assumptions accumulate at the coordinator, bandwidth becomes the limiting factor, and one weak service can stall the whole training loop. This runtime shifts that model to hierarchical aggregation with inline zk-proof verification, TPM-backed node sovereignty, and a post-quantum migration plan so each round is harder to fake and easier to audit. It is meant for fleets where privacy, scale, and verifiability are all required at the same time.
+
+## Claim boundary at a glance
+
+| Surface | Status | Evidence |
+| --- | --- | --- |
+| Lean 4 formalization | 40/49 rows carry a machine-checked core; 32 rows also rest on a stated hypothesis; 7 are empirical-only | [Claim boundary map](Documentation/ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md); Proto matrix @ `96fec0e44` |
+| Byzantine composition | Deterministic hierarchical Multi-Krum composition is **disproved** (60% Byzantine in a tree whose local guards pass); count-based composition and a Chernoff repair are narrower, model-bound results | Matrix rows 1 and 17; [negative result](https://github.com/rwilliamspbg-ops/Sovereign-Mohawk-Proto/blob/96fec0e44db4dca156510a98d2af1ab1752b448f/docs/NEGATIVE_RESULT_HIERARCHICAL_KRUM.md) |
+| ZK weight proofs | Circuit relation modeled; Groth16/q-SDH knowledge soundness **not** formalized | Matrix rows 21, 22, 49 |
+| DP / RDP | RDP composition and Gaussian derivation proved for the modeled scope; deployed accounting is telemetry, not a proof | Matrix rows 2, 34–39 |
+| End-to-end Go runtime | Not formally verified | Residual gap in [SYNC.md](SYNC.md) |
+| Scale | 10M is a theorem parameter. In-repo evidence: 200-node BFT runs, 1k simulator, 500-node scale report | `results/SCALE_REPORT_2026-03-17.md`, `results/analysis/` |
+
+Labels: machine-checked · model-verified · empirically verified · design target · not claimed.
 
 ## What You Get in 60 Seconds
 
@@ -113,7 +130,7 @@ The project is open to contributors who want to work on practical scale and veri
 - Security policy: [SECURITY.md](SECURITY.md)
 - License: [LICENSE](LICENSE)
 - Roadmap: [Documentation/Project/ROADMAP.md](Documentation/Project/ROADMAP.md)
-- Research notes: [documentation/RESEARCH_FINDINGS.md](documentation/RESEARCH_FINDINGS.md)
+- Research notes: [Documentation/RESEARCH_FINDINGS.md](Documentation/RESEARCH_FINDINGS.md)
 - Repo settings admin runbook: [Documentation/Project/REPO_SETTINGS_ADMIN_RUNBOOK.md](Documentation/Project/REPO_SETTINGS_ADMIN_RUNBOOK.md)
 
 Looking for help with:
@@ -125,10 +142,11 @@ Looking for help with:
 
 ## Next Milestones
 
-- Full 10M-node hardware-backed validation run.
+- Run a clearly labelled 10k-node synthetic scale test before extending any scale claim beyond the current 500-node / 1k-simulator evidence.
+- Complete the runtime and protocol ports listed in [SYNC.md](SYNC.md) (hierarchical aggregation wiring, nonce ledger, NoiseNormBound binding, PQC rotation drills).
+- Finish Grafana v3 coverage with per-metric provenance so a panel query can be traced to an exporter or recording rule.
 - More accelerator ports across CPU, GPU, and NPU backends.
 - Cleaner browser-first demo flow and more polished release media.
-- Continued PQC migration and proof-verification hardening.
 
 Repository landing page source: [docs/index.md](docs/index.md)
 
