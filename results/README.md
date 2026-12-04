@@ -4,6 +4,8 @@ Comprehensive test results, benchmarks, and analysis from all validation phases.
 
 > Benchmark interpretation note: these artifacts are historical run outputs captured under specific environments/configurations. They support engineering analysis but are not universal guarantees for every deployment.
 
+> ⚠️ **Evidence inventory corrected 2026-12-04.** This file previously described a 100k/500k/10M-node evidence set and benchmark CSVs that are **not present in this repository**. Those entries are period descriptions of work that was never committed here; they are not evidence and must not be cited. The verified inventory is below. See [SYNC.md](../SYNC.md) for the claim-hygiene change.
+
 ---
 
 ## Structure
@@ -23,30 +25,25 @@ Raw outputs from test executions stored as JSON.
 
 ### Files
 
-```
-100k_nodes_results.json
-  - 100K node scaling test
-  - Accuracy by round
-  - Timing metrics
-  - Recovery analysis
+Verified inventory (checked 2026-12-04):
 
-500k_nodes_results.json
-  - 500K node stress test
-  - Per-round timing
-  - Byzantine impact
-  - Memory efficiency
+| Path | Present | What it is |
+| --- | --- | --- |
+| `results/test-runs/bft_20node_200round_50_70_results.json` | yes | 20-node, 200-round Byzantine fault tolerance run |
+| `results/test-runs/bft_20node_200round_50_70_results_20260227T124206Z.json` | yes | Timestamped copy of the same run |
+| `results/benchmarks/bft_20node_200round_50_70_{rounds,summary}.csv` (+ timestamped copies) | yes | Round and summary CSVs for the 20-node BFT run |
+| `results/analysis/BFT_20NODE_200ROUND_BOUNDARY_REPORT.md` (+ timestamped copies) | yes | Boundary report for the 20-node run |
+| `results/analysis/BFT_10000NODE_200ROUND_BOUNDARY_REPORT.md` (+ timestamped copies) | yes | Boundary report for the 10k-node run |
+| `results/SCALE_REPORT_2026-03-17.md` | yes | 500-node scale extrapolation report |
+| `results/100M_THEORETICAL_TEST_RESULTS.md` | yes | Theoretical 100M model results, not a deployment |
+| `results/test-runs/100k_nodes_results.json` | **no** | Referenced in the old file list; not committed |
+| `results/test-runs/500k_nodes_results.json` | **no** | Referenced in the old file list; not committed |
+| `results/test-runs/10m_nodes_results.json` | **no** | Referenced in the old file list; not committed |
+| `results/test-runs/boundary_test_results.json` | **no** | Referenced in the old file list; not committed |
+| `results/benchmarks/throughput_analysis.csv`, `latency_benchmarks.csv`, `accuracy_by_scale.csv`, `memory_usage.csv` | **no** | Referenced in the old file list; not committed |
+| `results/analysis/EXTREME_SCALE_10M_RESULTS.md`, `STRESS_TEST_500K_RESULTS.md`, `BYZANTINE_BOUNDARY_TEST_RESULTS.md` | **no** | Referenced in the old file list; not committed |
 
-10m_nodes_results.json
-  - 10M node extreme scale
-  - Complete execution data
-  - Breakthrough metrics
-
-boundary_test_results.json
-  - Byzantine boundary sweep
-  - 51-60% Byzantine levels
-  - Accuracy floor data
-  - Recovery times
-```
+The old 10M/500k/100k blocks were removed because they described artifacts that were never in the tree. If those runs are to be cited, they must be produced and committed with the environment and command that produced them.
 
 ### Usage
 
