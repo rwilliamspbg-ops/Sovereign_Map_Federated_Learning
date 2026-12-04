@@ -31,7 +31,7 @@ Traditional federated learning can look simple in a lab and fail badly in the fi
 | Surface | Status | Evidence |
 | --- | --- | --- |
 | Lean 4 formalization | 40/49 rows carry a machine-checked core; 32 rows also rest on a stated hypothesis; 7 are empirical-only | [Claim boundary map](Documentation/ClaimHygiene/FORMAL_CLAIM_BOUNDARY_MAP.md); Proto matrix @ `96fec0e44` |
-| Byzantine composition | Deterministic hierarchical Multi-Krum composition is **disproved** (60% Byzantine in a tree whose local guards pass); count-based composition and a Chernoff repair are narrower, model-bound results | Matrix rows 1 and 17; [negative result](https://github.com/rwilliamspbg-ops/Sovereign-Mohawk-Proto/blob/96fec0e44db4dca156510a98d2af1ab1752b448f/docs/NEGATIVE_RESULT_HIERARCHICAL_KRUM.md) |
+| Byzantine composition | Deterministic hierarchical Multi-Krum composition is **disproved** (60% Byzantine in a tree whose local guards pass); count-based composition and a Chernoff repair are narrower, model-bound results | Matrix rows 1 and 17; [negative result](https://github.com/rwilliamspbg-ops/Sovereign-Mohawk-Proto/blob/96fec0e44db4dca156510a98d2af1ab1752b448f/docs/NEGATIVE_RESULT_HIERARCHICAL_KRUM.md); [Map note](Documentation/Research/MULTI_KRUM_NEGATIVE_RESULT.md) |
 | ZK weight proofs | Circuit relation modeled; Groth16/q-SDH knowledge soundness **not** formalized | Matrix rows 21, 22, 49 |
 | DP / RDP | RDP composition and Gaussian derivation proved for the modeled scope; deployed accounting is telemetry, not a proof | Matrix rows 2, 34–39 |
 | End-to-end Go runtime | Not formally verified | Residual gap in [SYNC.md](SYNC.md) |

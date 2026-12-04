@@ -75,6 +75,8 @@ Root = node [ A, B ]
 
 The root passes while 3 of 5 leaves (60%) are Byzantine. The theorems `hierarchical_counterexample_A_safe`, `hierarchical_counterexample_B_not_safe`, `hierarchical_counterexample_Root_safe`, and `hierarchical_composition_counterexample` (matrix row 1) establish each step. Row 17 supplies the corrected predicate (`HTree.fractionSafe`, strict count-based, which does compose) and a Chernoff bound attached to the runtime's `n > 2f+2` precondition at 200×50,000 nodes and a 10% Byzantine rate (`<= 400/10^1000`). Neither restores the old 5/9 composition claim.
 
+Auditor-facing copy: [MULTI_KRUM_NEGATIVE_RESULT.md](../Research/MULTI_KRUM_NEGATIVE_RESULT.md).
+
 ## 7. Map claim reconciliation
 
 | Map surface | Before | After | Why |
