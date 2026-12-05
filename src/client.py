@@ -30,7 +30,9 @@ from torchvision import datasets, transforms
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-NODE_AGENT_ROUNDS_TOTAL = Counter("node_agent_rounds_total", "Completed local training rounds")
+NODE_AGENT_ROUNDS_TOTAL = Counter(
+    "node_agent_rounds_total", "Completed local training rounds"
+)
 NODE_AGENT_ROUND_DURATION = Histogram(
     "node_agent_round_duration_seconds", "Local training round duration"
 )
