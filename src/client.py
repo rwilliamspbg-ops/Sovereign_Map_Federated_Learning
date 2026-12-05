@@ -23,7 +23,13 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from opacus import PrivacyEngine
-from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram, start_http_server
+from prometheus_client import (
+    CollectorRegistry,
+    Counter,
+    Gauge,
+    Histogram,
+    start_http_server,
+)
 from torch.utils.data import DataLoader, Subset
 from torchvision import datasets, transforms
 
@@ -35,7 +41,9 @@ NODE_AGENT_ROUNDS_TOTAL = Counter(
     "node_agent_rounds_total", "Completed local training rounds", registry=REGISTRY
 )
 NODE_AGENT_ROUND_DURATION = Histogram(
-    "node_agent_round_duration_seconds", "Local training round duration", registry=REGISTRY
+    "node_agent_round_duration_seconds",
+    "Local training round duration",
+    registry=REGISTRY,
 )
 NODE_AGENT_LAST_LOSS = Gauge(
     "node_agent_last_loss", "Last local training loss", registry=REGISTRY
