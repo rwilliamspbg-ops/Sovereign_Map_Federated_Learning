@@ -23,25 +23,38 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from opacus import PrivacyEngine
-from prometheus_client import Counter, Gauge, Histogram, start_http_server
+from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram, start_http_server
 from torch.utils.data import DataLoader, Subset
 from torchvision import datasets, transforms
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+REGISTRY = CollectorRegistry()
 NODE_AGENT_ROUNDS_TOTAL = Counter(
-    "node_agent_rounds_total", "Completed local training rounds"
+    "node_agent_rounds_total", "Completed local training rounds", registry=REGISTRY
 )
 NODE_AGENT_ROUND_DURATION = Histogram(
-    "node_agent_round_duration_seconds", "Local training round duration"
+    "node_agent_round_duration_seconds", "Local training round duration", registry=REGISTRY
 )
-NODE_AGENT_LAST_LOSS = Gauge("node_agent_last_loss", "Last local training loss")
-NODE_AGENT_SAMPLES = Gauge("node_agent_samples", "Local training samples")
-NODE_AGENT_EPSILON = Gauge("node_agent_epsilon", "Latest DP epsilon (0 if unavailable)")
-NODE_AGENT_UPDATE_NORM = Gauge("node_agent_update_l2_norm", "Last update L2 norm")
-NODE_AGENT_ERRORS_TOTAL = Counter("node_agent_errors_total", "Local client errors")
-NODE_AGENT_UP = Gauge("node_agent_up", "1 when the client loop is running")
+NODE_AGENT_LAST_LOSS = Gauge(
+    "node_agent_last_loss", "Last local training loss", registry=REGISTRY
+)
+NODE_AGENT_SAMPLES = Gauge(
+    "node_agent_samples", "Local training samples", registry=REGISTRY
+)
+NODE_AGENT_EPSILON = Gauge(
+    "node_agent_epsilon", "Latest DP epsilon (0 if unavailable)", registry=REGISTRY
+)
+NODE_AGENT_UPDATE_NORM = Gauge(
+    "node_agent_update_l2_norm", "Last update L2 norm", registry=REGISTRY
+)
+NODE_AGENT_ERRORS_TOTAL = Counter(
+    "node_agent_errors_total", "Local client errors", registry=REGISTRY
+)
+NODE_AGENT_UP = Gauge(
+    "node_agent_up", "1 when the client loop is running", registry=REGISTRY
+)
 
 
 def log_auto_tuner_profile(node_id: int, selected_device: object) -> None:
@@ -517,7 +530,7 @@ def main():
     logger.info(f"Byzantine: {args.byzantine}")
 
     try:
-        start_http_server(8080)
+        start_http_server(8080, registry=REGISTRY)
         NODE_AGENT_UP.set(1)
         logger.info("Metrics server on :8080/metrics")
     except Exception as e:
