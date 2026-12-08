@@ -28,7 +28,8 @@ prometheus-flask-exporter==0.23.2
 
 # Cryptography
 ecdsa==0.19.2
-cryptography==51.0.1
+# flwr==1.45.0 requires cryptography<51.0.0; stay on 50.x until flwr is bumped.
+cryptography==50.0.2
 
 # Utilities
 python-dotenv==1.2.4
