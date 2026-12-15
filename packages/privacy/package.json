@@ -37,7 +37,7 @@
     "ml-matrix": "^6.15.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "@webgpu/types": "^0.1.74",
     "typescript": "^7.0.2",
