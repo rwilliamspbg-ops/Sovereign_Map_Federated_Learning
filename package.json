@@ -95,7 +95,7 @@
   ],
   "devDependencies": {
     "@changesets/changelog-git": "^1.0.1",
-    "@changesets/cli": "^3.1.0",
+    "@changesets/cli": "^3.2.0",
     "@changesets/types": "^7.0.0",
     "@vitest/coverage-v8": "^5.1.2",
     "cyclonedx-npm": "^1.0.0"
