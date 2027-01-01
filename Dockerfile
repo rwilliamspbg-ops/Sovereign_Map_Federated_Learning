@@ -1,7 +1,7 @@
 # Multi-stage Dockerfile for Sovereign Maps Backend
 
 # Stage 1: Builder
-FROM python:3.11-slim AS builder
+FROM python:3.12-slim AS builder
 
 WORKDIR /build
 
@@ -35,7 +35,7 @@ RUN pip install --no-cache-dir --user --no-warn-script-location -r requirements.
     google-generativeai==0.3.0
 
 # Stage 2: Runtime
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 

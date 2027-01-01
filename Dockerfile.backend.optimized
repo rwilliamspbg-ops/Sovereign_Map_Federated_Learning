@@ -1,7 +1,7 @@
 # Multi-stage Dockerfile for Sovereign Map Backend (Optimized)
 
 # Stage 1: Builder
-FROM python:3.11-slim AS builder
+FROM python:3.12-slim AS builder
 
 WORKDIR /build
 
@@ -29,7 +29,7 @@ RUN pip install --no-cache-dir --user --no-warn-script-location \
     -r requirements-backend.txt
 
 # Stage 2: Runtime
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
@@ -45,7 +45,7 @@ COPY --from=builder /root/.local /opt/python
 
 # Set environment variables for Python optimization
 ENV PATH=/opt/python/bin:$PATH \
-    PYTHONPATH=/opt/python/lib/python3.11/site-packages \
+    PYTHONPATH=/opt/python/lib/python3.12/site-packages \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONOPTIMIZE=2
