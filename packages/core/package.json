@@ -55,7 +55,7 @@
     "@libp2p/tcp": "^11.0.35",
     "@multiformats/multiaddr": "^13.0.3",
     "eventemitter3": "^5.0.1",
-    "libp2p": "^3.5.6",
+    "libp2p": "^3.6.2",
     "nanoid": "^6.0.2",
     "pino": "^10.4.0",
     "pino-pretty": "^13.2.0",
@@ -63,7 +63,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
     "@typescript-eslint/parser": "^8.76.0",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
