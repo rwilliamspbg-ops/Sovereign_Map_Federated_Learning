@@ -44,7 +44,7 @@ services:
   backend:
     build:
       context: .
-      dockerfile: Dockerfile.backend.optimized
+      dockerfile: Dockerfile
     container_name: sovereign-backend
     environment:
       - PYTHONUNBUFFERED=1
@@ -89,10 +89,18 @@ services:
       retries: 3
       start_period: 10s
     restart: on-failure
-    security_opt:
-      - no-new-privileges:true
+    # security_opt: no-new-privileges:true is intentionally OMITTED.
+    # Docker on this host is the snap build, and snapd's confinement
+    # (snap.docker.dockerd) blocks the unsafe change_profile to docker-default
+    # when no_new_privs is set, so every container using that flag crash-loops
+    # with "exec <binary>: operation not permitted" before it runs anything.
+    # See docker/README-snap-docker-no-new-privileges.md (remediation A).
     cap_drop:
       - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
     tmpfs:
       - /tmp
     logging:
@@ -141,8 +149,6 @@ services:
     healthcheck:
       disable: true
     restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
     cap_drop:
       - ALL
     tmpfs:
@@ -201,8 +207,6 @@ services:
     healthcheck:
       disable: true
     restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
     cap_drop:
       - ALL
     tmpfs:
@@ -256,8 +260,6 @@ services:
     healthcheck:
       disable: true
     restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
     cap_drop:
       - ALL
     tmpfs:
@@ -388,8 +390,6 @@ services:
     networks:
       - sovereign-network
     restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
     cap_drop:
       - ALL
     tmpfs:
@@ -425,8 +425,6 @@ services:
       retries: 3
       start_period: 10s
     restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
     cap_drop:
       - ALL
     tmpfs:

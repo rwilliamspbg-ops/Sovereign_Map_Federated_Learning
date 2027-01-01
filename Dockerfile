@@ -18,8 +18,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 
 # Install dependencies
-RUN pip install --no-cache-dir --user --no-warn-script-location \
-    -r requirements.txt || pip install --no-cache-dir --user --no-warn-script-location \
+RUN pip install --no-cache-dir --user --no-warn-script-location -r requirements.txt || \
+    pip install --no-cache-dir --user --no-warn-script-location \
     flwr==1.7.0 \
     torch==2.1.0 \
     torchvision==0.16.0 \
@@ -49,10 +49,10 @@ ENV PYTHONDONTWRITEBYTECODE=1
 
 # Install runtime dependencies only
 # hadolint ignore=DL3008
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
-
 # Copy application code
 COPY sovereignmap_production_backend_v2.py .
 COPY src/ ./src/
